@@ -5,7 +5,7 @@ import HeroBackground from '../components/HeroBackground';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Link } from 'react-router-dom';
-import { destinationDates, destinationCardDates, normalizeDestinationName } from '../data/yatraDates';
+import { destinationDates, normalizeDestinationName } from '../data/yatraDates';
 
 export default function Yatra() {
   const galleryRef = useRef(null);
@@ -393,10 +393,7 @@ export default function Yatra() {
               {dest.desc}
             </p>
 
-            <div className="relative flex items-center justify-center mt-2 min-h-[22px]">
-              <span className="text-[11px] font-semibold tracking-[0.08em] text-[#7A5736]">
-                {destinationCardDates[dest.name]}
-              </span>
+            <div className="relative flex items-center justify-end mt-2 min-h-[22px]">
               <span className="material-symbols-outlined absolute right-0 text-[#C89A58] text-[20px] group-hover:translate-x-1 transition-transform">
                 arrow_forward
               </span>
