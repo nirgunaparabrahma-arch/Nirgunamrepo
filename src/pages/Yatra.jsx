@@ -121,11 +121,11 @@ export default function Yatra() {
   const destinations = [
     { name: 'Sampurna Kashi', desc: 'Complete pilgrimage across the sacred city of Varanasi — the oldest living city and the divine abode of Lord Shiva.', image: '/kasi.png' },
     { name: 'Dho Dham', desc: 'A focused two-shrine yatra to two of the most sacred Dhams — combining spiritual depth with comfortable access.', image: '/dhodam.png' },
+    { name: 'Kamakhya', desc: 'One of the most powerful Shakti Peethas — the temple of Goddess Kamakhya atop Nilachal Hill in Assam.', image: '/kamakya.png' },
     { name: 'Panchabhutam', desc: 'The five Shiva temples representing the five elements of nature — unique to Tamil Nadu.', image: '/panchbhooth.png' },
-    { name: 'Yulla Kanda', desc: 'A remote and powerful Himalayan pilgrimage in Himachal Pradesh — for sincere seekers walking the high-altitude path.', image: '/yullakanda.png' },
     { name: 'Rameshwaram', desc: 'The southernmost Jyotirlinga — where Lord Rama worshipped Shiva before crossing to Lanka. A place of immense sanctity.', image: '/rameswaram.png' },
     { name: 'Char Dham', desc: 'The four most sacred Hindu pilgrimage sites — Badrinath, Kedarnath, Gangotri and Yamunotri in the Himalayas.', image: '/chardam.png' },
-    { name: 'Kamakhya', desc: 'One of the most powerful Shakti Peethas — the temple of Goddess Kamakhya atop Nilachal Hill in Assam.', image: '/kamakya.png' },
+    { name: 'Yulla Kanda', desc: 'A remote and powerful Himalayan pilgrimage in Himachal Pradesh — for sincere seekers walking the high-altitude path.', image: '/yullakanda.png' },
     { name: 'ABC Trek', desc: 'The Annapurna Base Camp trek — a high-altitude Himalayan journey through sacred mountain landscapes.', image: '/ABC.png' },
     { name: 'Kailash Manasarovar', desc: 'The most revered of all pilgrimages — the abode of Lord Shiva, with the sacred Manas Sarovar lake in Tibet.', image: '/kailash.png' }
   ];
@@ -393,8 +393,11 @@ export default function Yatra() {
               {dest.desc}
             </p>
 
-            <div className="relative flex items-center justify-end mt-2 min-h-[22px]">
-              <span className="material-symbols-outlined absolute right-0 text-[#C89A58] text-[20px] group-hover:translate-x-1 transition-transform">
+            <div className="flex items-center justify-end gap-2 mt-2 min-h-[22px]">
+              <span className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#9A948E]">
+                Explore Yatra
+              </span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[#C89A58] text-[20px] group-hover:translate-x-1 transition-transform">
                 arrow_forward
               </span>
             </div>
@@ -428,7 +431,7 @@ export default function Yatra() {
 
           <div className="flex justify-end mt-2">
             <span className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#9A948E]">
-              Coming Soon
+              Explore Yatra
             </span>
           </div>
         </div>
