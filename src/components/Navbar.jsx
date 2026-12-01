@@ -66,7 +66,7 @@ export default function Navbar() {
     return () => window.removeEventListener('open-join-nirgunam', openJoinModal);
   }, []);
 
-  const isYatraActive = ['/yatra', '/kasi', '/dho-dham', '/pancha-bhuta'].includes(location.pathname);
+  const isYatraActive = ['/yatra', '/kasi', '/dho-dham', '/pancha-bhuta', '/kamakhya'].includes(location.pathname);
 
   return (
     <>

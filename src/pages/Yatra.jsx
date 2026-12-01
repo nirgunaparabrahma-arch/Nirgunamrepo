@@ -366,6 +366,8 @@ export default function Yatra() {
           ? '/kasi'
           : dest.name === 'Panchabhutam'
             ? '/pancha-bhuta'
+          : dest.name === 'Kamakhya'
+            ? '/kamakhya'
           : null;
 
     // Destination cards with dedicated detail pages
@@ -431,7 +433,7 @@ export default function Yatra() {
 
           <div className="flex justify-end mt-2">
             <span className="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#9A948E]">
-              Explore Yatra
+              Coming Soon
             </span>
           </div>
         </div>

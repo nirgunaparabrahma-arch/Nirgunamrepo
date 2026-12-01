@@ -8,7 +8,24 @@ import { db } from "../firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { destinationDates } from "../data/yatraDates";
 
-export default function PanchaBhuta() {
+export default function PanchaBhuta({
+  coverImage = '/cvrpanchabutam.png',
+  mobileCoverImage = '/mbpanchabutam.png',
+  coverAlt = 'Pancha Bhuta Sacred Yatra',
+  breadcrumbImage = '/cvrpanchabutam.png',
+  breadcrumbTitle = 'Panchabhutam Yatra',
+  heroTitle = 'Panchabhutam',
+  heroDescription = 'A sacred journey through the divine temples associated with the five elements of nature.',
+  overviewTitle = 'The Pancha Bhuta Journey',
+  overviewDescription = null,
+  overviewCards = null,
+  overviewRoute = null,
+  overviewRouteTitle = 'Yatra Route',
+  showOverviewExtras = true,
+  highlightFourthLabel = 'Girivalam',
+  registrationDestination = 'Pancha Bhuta',
+  registrationLabel = 'Pancha Bhuta Yatra'
+}) {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showItinerary, setShowItinerary] = useState(false);
@@ -39,7 +56,7 @@ export default function PanchaBhuta() {
     name: "",
     phone: "",
     pilgrims: "1",
-    destination: "Pancha Bhuta",
+    destination: registrationDestination,
     senior: "No",
     city: "",
     dates: destinationDates.Panchabhutam,
@@ -95,7 +112,7 @@ export default function PanchaBhuta() {
         name: "",
         phone: "",
         pilgrims: "1",
-        destination: "Pancha Bhuta",
+        destination: registrationDestination,
         senior: "No",
         city: "",
         dates: destinationDates.Panchabhutam,
@@ -125,6 +142,7 @@ export default function PanchaBhuta() {
     { label: "Service Area", value: "Telangana & Andhra Pradesh" },
     { label: "Transport", value: "Private AC Bus" },
   ];
+  const displayedTripDetails = overviewCards || tripDetails;
 
   const regionalPricing = [
     { region: "Bengaluru", price: "₹15,000" },
@@ -256,7 +274,7 @@ export default function PanchaBhuta() {
         <ol className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6E6258]">
           <li className="flex items-center">
             <img
-              src="/cvrpanchabutam.png"
+              src={breadcrumbImage}
               alt=""
               aria-hidden="true"
               className="h-8 w-8 rounded-full border border-[#C89A58]/30 object-cover"
@@ -271,7 +289,7 @@ export default function PanchaBhuta() {
             chevron_right
           </li>
           <li aria-current="page" className="max-w-[55vw] truncate text-[#2C2119] md:max-w-none">
-            Panchabhutam Yatra
+            {breadcrumbTitle}
           </li>
         </ol>
       </nav>
@@ -280,9 +298,9 @@ export default function PanchaBhuta() {
 <section className="relative min-h-screen w-full overflow-hidden">
 
   <HeroBackground
-    src="/cvrpanchabutam.png"
-    mobileSrc="/mbpanchabutam.png"
-    alt="Pancha Bhuta Sacred Yatra"
+    src={coverImage}
+    mobileSrc={mobileCoverImage}
+    alt={coverAlt}
     imageClassName="object-center"
     overlayClassName="bg-black/45"
   />
@@ -296,12 +314,11 @@ export default function PanchaBhuta() {
       </span>
 
       <h1 className="mt-5 font-display text-5xl md:text-7xl font-medium">
-        Panchabhutam
+        {heroTitle}
       </h1>
 
       <p className="mt-5 max-w-2xl mx-auto text-white/80 text-base md:text-lg leading-8">
-        A sacred journey through the divine temples associated with the
-        five elements of nature.
+        {heroDescription}
       </p>
 
     </div>
@@ -322,20 +339,29 @@ export default function PanchaBhuta() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="font-display text-4xl md:text-5xl">
-              The Pancha Bhuta Journey
+              {overviewTitle}
             </h2>
             <p className="mt-6 text-[#5F554C] text-[16px] leading-8">
-              In Vedic philosophy the material cosmos and the human body are composed of the five sacred elements—
-              <span className="font-bold text-[#C56F2B]">Earth, Water, Fire, Air and Space</span>.
-              {' '}Visiting all five Kshetras is a transformative journey that harmonizes nature with the individual.
+              {overviewDescription || (
+                <>
+                  In Vedic philosophy the material cosmos and the human body are composed of the five sacred elements—
+                  <span className="font-bold text-[#C56F2B]">Earth, Water, Fire, Air and Space</span>.
+                  {' '}Visiting all five Kshetras is a transformative journey that harmonizes nature with the individual.
+                </>
+              )}
             </p>
           </div>
 
           {/* Combined Trip Details */}
           <div className="bg-[#FBF8F4] rounded-[20px] border border-[#5F554C]/40 px-6 py-8 md:px-10 mb-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 lg:gap-5">
-            {tripDetails.map((detail) => (
+            <div className={`grid grid-cols-1 sm:grid-cols-2 ${displayedTripDetails.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-7 lg:gap-5`}>
+            {displayedTripDetails.map((detail) => (
               <div key={detail.label} className="text-center">
+                {detail.icon && (
+                  <span className="material-symbols-outlined text-[#C89A58] text-[38px]">
+                    {detail.icon}
+                  </span>
+                )}
                 <span className="text-[10px] uppercase tracking-[0.18em] text-[#9A6F3E] font-bold">
                   {detail.label}
                 </span>
@@ -345,30 +371,53 @@ export default function PanchaBhuta() {
             </div>
           </div>
 
-          {/* Regional Pricing */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-center py-3">
-            {regionalPricing.map((item) => (
-              <div key={item.region}>
-                <p className="font-display font-semibold text-[19px] md:text-[21px] text-[#2C2119]">
-                  <span>{item.region}:</span>{' '}
-                  <span className="text-[#C56F2B]">{item.price}/-</span>
-                </p>
+          {overviewRoute && (
+            <div className="mt-10 overflow-hidden rounded-[20px] border border-black/5 bg-[#FBF8F4] px-5 py-8 text-center md:px-8 md:py-12">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C89A58]">
+                {overviewRouteTitle}
+              </span>
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-y-3 font-display text-[19px] leading-[1.7] sm:text-[22px] md:text-[28px]">
+                {overviewRoute.map((place, index, route) => (
+                  <span key={place} className="inline-flex items-center whitespace-nowrap">
+                    <span>{place}</span>
+                    {index < route.length - 1 && (
+                      <span className="mx-2 text-[#C89A58] md:mx-3">→</span>
+                    )}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
 
-          {/* Sacred Places */}
-          <p className="mt-8 text-center font-body font-semibold text-[15px] md:text-[17px] leading-relaxed text-[#4D4037]">
-            Tiruvannamalai — Jambukeshwar — Chidambaram — Ekambareshwar — Sri Kalahasti
-          </p>
+          {showOverviewExtras && (
+            <>
+              {/* Regional Pricing */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-center py-3">
+                {regionalPricing.map((item) => (
+                  <div key={item.region}>
+                    <p className="font-display font-semibold text-[19px] md:text-[21px] text-[#2C2119]">
+                      <span>{item.region}:</span>{' '}
+                      <span className="text-[#C56F2B]">{item.price}/-</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
 
-          <div className="mt-6 flex items-center justify-center gap-4 text-[#7A5736]">
-            <span aria-hidden="true" className="text-lg">✣</span>
-            <p className="font-display font-semibold text-[20px] md:text-[23px] text-center">
-              More Than 10 Sacred Kshetras
-            </p>
-            <span aria-hidden="true" className="text-lg">✣</span>
-          </div>
+              {/* Sacred Places */}
+              <p className="mt-8 text-center font-body font-semibold text-[15px] md:text-[17px] leading-relaxed text-[#4D4037]">
+                Tiruvannamalai — Jambukeshwar — Chidambaram — Ekambareshwar — Sri Kalahasti
+              </p>
+
+              <div className="mt-6 flex items-center justify-center gap-4 text-[#7A5736]">
+                <span aria-hidden="true" className="text-lg">✣</span>
+                <p className="font-display font-semibold text-[20px] md:text-[23px] text-center">
+                  More Than 10 Sacred Kshetras
+                </p>
+                <span aria-hidden="true" className="text-lg">✣</span>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -385,7 +434,7 @@ export default function PanchaBhuta() {
                 ['🛕', 'Sacred Temple Chanting'],
                 ['🧘', 'Meditation'],
                 ['📿', 'Satsang'],
-                ['🌙', 'Girivalam']
+                ['🌙', highlightFourthLabel]
               ].map(([icon, label]) => (
                 <div key={label} className="flex items-center justify-center gap-2 text-center text-[#5F554C]">
                   <span aria-hidden="true" className="text-xl">{icon}</span>
@@ -803,7 +852,7 @@ export default function PanchaBhuta() {
     <input
       type="text"
       name="destination"
-      value="Pancha Bhuta"
+      value={registrationDestination}
       readOnly
       className="w-full h-[54px] px-4 rounded-[10px] border border-black/10 bg-[#F3EEE7] outline-none cursor-not-allowed"
     />
@@ -906,7 +955,7 @@ export default function PanchaBhuta() {
       </>
     ) : (
       <span>
-        Register for Pancha Bhuta Yatra
+        Register for {registrationLabel}
       </span>
     )}
 

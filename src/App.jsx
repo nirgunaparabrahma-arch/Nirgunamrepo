@@ -12,6 +12,7 @@ import Contact from './pages/Contact';
 import DhoDam from './pages/DhoDam';
 import PanchaBhuta from './pages/PanchaBhuta';
 import Kasi from './pages/Kasi';
+import Kamakhya from './pages/KamakhyaYatra';
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
           <Route path="/dho-dham" element={<DhoDam />} />
            <Route path="/pancha-bhuta" element={<PanchaBhuta />} />
            <Route path="/kasi" element={<Kasi />} />
+           <Route path="/kamakhya" element={<Kamakhya />} />
 
       </Routes>
     </Router>

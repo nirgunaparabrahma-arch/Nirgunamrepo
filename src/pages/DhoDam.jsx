@@ -305,6 +305,14 @@ export default function DhoDham() {
     "Other costs that may have to be borne by travellers in extreme cases."
   ];
 
+  const packageIncludes = [
+    "Accommodation during the Yatra as specified in the itinerary.",
+    "Local transport and transfers for the scheduled Yatra route.",
+    "Meals and refreshments included in the confirmed package plan.",
+    "Yatra coordination, caretaker support and guidance throughout the journey.",
+    "Assistance with the listed temple visits and scheduled activities."
+  ];
+
 
   return (
     <div className="min-h-screen bg-[#F7F2EB] text-[#2C2119]">
@@ -918,69 +926,6 @@ export default function DhoDham() {
       </section>
 
 
-      {/* REFUND AND CANCELLATION POLICY */}
-      <section className="pb-[110px] px-[5%] lg:px-[8%] bg-[#FDFBF8]">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="rounded-[22px] border border-[#C89A58]/25 bg-[#FFF9F0] p-7 md:p-10 shadow-[0_10px_35px_rgba(44,33,25,0.05)]">
-            <div className="flex flex-col md:flex-row md:items-start gap-5">
-              <div className="w-12 h-12 rounded-full bg-[#C56F2B] text-white flex items-center justify-center flex-shrink-0">
-                <span className="material-symbols-outlined text-[26px]">
-                  event_busy
-                </span>
-              </div>
-
-              <div>
-                <h2 className="font-display text-[30px] md:text-[36px] text-[#2C2119]">
-                  Refund and Cancellation Policy
-                </h2>
-                <p className="mt-3 max-w-[850px] text-[15px] md:text-[16px] leading-7 text-[#655A50]">
-                  Our priority is to ensure you have a smooth and enjoyable journey. However, the following cancellation policy applies.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[
-                ["60–41 days", "Full payment refund", "Excluding the non-refundable deposit"],
-                ["40–31 days", "75% refund", "Excluding the non-refundable deposit"],
-                ["30–18 days", "50% refund", "Excluding the non-refundable deposit"]
-              ].map(([period, refund, note]) => (
-                <div key={period} className="rounded-[16px] border border-[#C89A58]/20 bg-white p-5">
-                  <p className="text-[12px] uppercase tracking-[0.16em] font-bold text-[#C56F2B]">
-                    {period} before departure
-                  </p>
-                  <p className="mt-3 font-display text-[22px] text-[#2C2119]">
-                    {refund}
-                  </p>
-                  <p className="mt-2 text-[13px] leading-6 text-[#776D64]">
-                    {note}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 space-y-4 rounded-[16px] bg-[#2C2119] p-6 md:p-7 text-white">
-              {[
-                "No refund will be issued when cancellation is requested less than 17 days before departure.",
-                "Refunds will not be issued if you cannot attend the Yatra due to heavy rains, floods, traffic jams, vehicle breakdowns or personal medical emergencies.",
-                "Your booking cannot be transferred to another date if you are unable to attend the Yatra.",
-                "If the Yatra is cancelled due to natural calamities, political unrest or other circumstances beyond our control, the same cancellation policy will apply."
-              ].map((policy) => (
-                <div key={policy} className="flex gap-3">
-                  <span className="material-symbols-outlined text-[#E3B875] text-[20px] flex-shrink-0 mt-1">
-                    info
-                  </span>
-                  <p className="text-[14px] md:text-[15px] leading-7 text-white/75">
-                    {policy}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-
       {/* ================================
           MEDICAL + CONSIDERATIONS
       ================================= */}
@@ -1174,6 +1119,24 @@ export default function DhoDham() {
           {showImportantInformation && (
           <div className="rounded-[22px] border border-[#C89A58]/20 bg-gradient-to-br from-[#FFF9F0] to-[#F8EFE3] p-6 md:p-10 shadow-[0_12px_38px_rgba(44,33,25,0.05)]">
 
+            <div className="mb-8 rounded-[18px] border border-[#C89A58]/20 bg-[#FBF8F4] p-6 md:p-8">
+              <div className="flex items-center gap-4">
+                <span className="material-symbols-outlined flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#C89A58]/10 text-[#C89A58]">
+                  check_circle
+                </span>
+                <h3 className="font-display text-[26px] md:text-[30px]">Package Includes</h3>
+              </div>
+
+              <div className="mt-7 space-y-4">
+                {packageIncludes.map((item, index) => (
+                  <div key={index} className="flex gap-3 text-[14px] md:text-[15px] leading-[1.7] text-[#5F554C]">
+                    <span className="material-symbols-outlined mt-1 flex-shrink-0 text-[18px] text-[#C56F2B]">done</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <div className="mb-7 flex flex-col sm:flex-row sm:items-center gap-4 rounded-[16px] bg-[#2C2119] px-5 py-5 text-white">
               <span className="material-symbols-outlined flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-white/10 text-[#E3B875]">
                 receipt_long
@@ -1228,6 +1191,49 @@ export default function DhoDham() {
 
               ))}
 
+            </div>
+
+            <div className="mt-8 rounded-[22px] border border-[#C89A58]/25 bg-[#FFF9F0] p-7 md:p-10 shadow-[0_10px_35px_rgba(44,33,25,0.05)]">
+              <div className="flex flex-col gap-5 md:flex-row md:items-start">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#C56F2B] text-white">
+                  <span className="material-symbols-outlined text-[26px]">event_busy</span>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-[30px] md:text-[36px] text-[#2C2119]">Refund and Cancellation Policy</h3>
+                  <p className="mt-3 max-w-[850px] text-[15px] leading-7 text-[#655A50] md:text-[16px]">
+                    Our priority is to ensure you have a smooth and enjoyable journey. However, the following cancellation policy applies.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {[
+                  ["60–41 days", "Full payment refund", "Excluding the non-refundable deposit"],
+                  ["40–31 days", "75% refund", "Excluding the non-refundable deposit"],
+                  ["30–18 days", "50% refund", "Excluding the non-refundable deposit"]
+                ].map(([period, refund, note]) => (
+                  <div key={period} className="rounded-[16px] border border-[#C89A58]/20 bg-white p-5">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#C56F2B]">{period} before departure</p>
+                    <p className="mt-3 font-display text-[22px] text-[#2C2119]">{refund}</p>
+                    <p className="mt-2 text-[13px] leading-6 text-[#776D64]">{note}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 space-y-4 rounded-[16px] bg-[#2C2119] p-6 text-white md:p-7">
+                {[
+                  "No refund will be issued when cancellation is requested less than 17 days before departure.",
+                  "Refunds will not be issued if you cannot attend the Yatra due to heavy rains, floods, traffic jams, vehicle breakdowns or personal medical emergencies.",
+                  "Your booking cannot be transferred to another date if you are unable to attend the Yatra.",
+                  "If the Yatra is cancelled due to natural calamities, political unrest or other circumstances beyond our control, the same cancellation policy will apply."
+                ].map((policy) => (
+                  <div key={policy} className="flex gap-3">
+                    <span className="material-symbols-outlined mt-1 flex-shrink-0 text-[20px] text-[#E3B875]">info</span>
+                    <p className="text-[14px] leading-7 text-white/75 md:text-[15px]">{policy}</p>
+                  </div>
+                ))}
+              </div>
             </div>
 
           </div>
