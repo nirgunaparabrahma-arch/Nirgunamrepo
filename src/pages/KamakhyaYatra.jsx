@@ -1,31 +1,38 @@
+import { useEffect, useState } from 'react';
 import PanchaBhuta from './PanchaBhuta';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../firebase';
+import { kamakhyaCmsDefaults } from '../data/cmsDefaults';
 
 export default function KamakhyaYatra() {
+  const [content, setContent] = useState(kamakhyaCmsDefaults);
+
+  useEffect(() => {
+    getDoc(doc(db, 'siteSettings', 'kamakhya'))
+      .then((snapshot) => {
+        if (snapshot.exists()) setContent((current) => ({ ...current, ...snapshot.data() }));
+      })
+      .catch((error) => console.error('Unable to load Kamakhya CMS content:', error));
+  }, []);
+
   return (
     <PanchaBhuta
-      coverImage="/kamakhya-cover.png"
-      mobileCoverImage="/kamakhya-mobile.png"
+      coverImage={content.coverImage}
+      mobileCoverImage={content.mobileCoverImage}
       coverAlt="Kamakhya Temple Sacred Yatra"
-      breadcrumbImage="/kamakhya-cover.png"
+      breadcrumbImage={content.breadcrumbImage}
       breadcrumbTitle="Kamakhya Yatra"
-      heroTitle="Kamakhya"
-      heroDescription="A sacred journey to one of India’s most powerful Shakti Peethas, guided through devotion, ancient wisdom and inner reflection."
-      overviewTitle="The Most Powerful Shakthi Peeth"
-      overviewDescription="A sacred journey to the Kamakhya Shakti Peetha—where the Divine Feminine is worshipped as the eternal source of creation, transformation and spiritual power."
+      heroTitle={content.heroTitle}
+      heroDescription={content.heroDescription}
+      overviewTitle={content.overviewTitle}
+      overviewDescription={content.overviewDescription}
       overviewCards={[
-        { icon: 'calendar_month', label: 'Duration', value: '9 Nights / 10 Days' },
-        { icon: 'flight_takeoff', label: 'Arrival Place', value: 'Delhi' },
-        { icon: 'calendar_today', label: 'Yatra Region', value: 'Assam' }
+        { icon: 'calendar_month', label: 'Duration', value: content.duration },
+        { icon: 'flight_takeoff', label: 'Arrival Place', value: content.arrivalPlace },
+        { icon: 'calendar_today', label: 'Yatra Region', value: content.region }
       ]}
-      overviewRoute={[
-        'Dashamahavidya Temples',
-        'Umananda Temple',
-        'Navagraha Temple',
-        'Ugra Tara Temple',
-        'Balaji TTD Temple',
-        'Vasista Temple',
-        'Bhima Shankar Temple'
-      ]}
+      overviewRoute={content.route.split(',').map((place) => place.trim()).filter(Boolean)}
+      registrationDate={content.yatraDate}
       showOverviewExtras={false}
       highlightFourthLabel="Spiritual Activities"
       registrationDestination="Kamakhya"

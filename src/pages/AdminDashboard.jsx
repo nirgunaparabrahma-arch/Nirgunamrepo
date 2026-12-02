@@ -4,7 +4,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { auth, db } from '../firebase';
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
-import { collection, onSnapshot, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, onSnapshot, doc, updateDoc, deleteDoc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { kamakhyaCmsDefaults } from '../data/cmsDefaults';
 
 export default function AdminDashboard() {
   // Auth States
@@ -26,6 +27,10 @@ export default function AdminDashboard() {
   const [yatras, setYatras] = useState([]);
   const [personalLetters, setPersonalLetters] = useState([]);
   const [events, setEvents] = useState([]);
+  const [cmsForm, setCmsForm] = useState(kamakhyaCmsDefaults);
+  const [cmsLoading, setCmsLoading] = useState(false);
+  const [cmsSaving, setCmsSaving] = useState(false);
+  const [cmsMessage, setCmsMessage] = useState('');
   
   // Modal State
   const [selectedItem, setSelectedItem] = useState(null);
@@ -79,6 +84,42 @@ export default function AdminDashboard() {
       unsubscribeYatras();
     };
   }, [user]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    setCmsLoading(true);
+    getDoc(doc(db, 'siteSettings', 'kamakhya'))
+      .then((snapshot) => {
+        if (snapshot.exists()) setCmsForm((current) => ({ ...current, ...snapshot.data() }));
+      })
+      .catch((error) => setCmsMessage(`Unable to load CMS settings: ${error.message}`))
+      .finally(() => setCmsLoading(false));
+  }, [user]);
+
+  const handleCmsChange = (e) => {
+    const { name, value } = e.target;
+    setCmsForm((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleCmsSave = async (e) => {
+    e.preventDefault();
+    setCmsSaving(true);
+    setCmsMessage('');
+
+    try {
+      await setDoc(doc(db, 'siteSettings', 'kamakhya'), {
+        ...cmsForm,
+        updatedAt: serverTimestamp(),
+        updatedBy: user.email || null
+      });
+      setCmsMessage('Kamakhya CMS settings saved.');
+    } catch (error) {
+      setCmsMessage(`Unable to save CMS settings: ${error.message}`);
+    } finally {
+      setCmsSaving(false);
+    }
+  };
 
   // Login handler
   const handleLogin = async (e) => {
@@ -490,10 +531,16 @@ export default function AdminDashboard() {
                 >
                   Events
                 </button>
+                <button
+                  onClick={() => { setActiveTab('cms'); setSearchQuery(''); setCmsMessage(''); }}
+                  className={`h-11 px-5 rounded-[8px] text-[12px] uppercase font-bold tracking-wider transition-colors ${activeTab === 'cms' ? 'bg-[#2A1F18] text-white' : 'text-[#776D64] hover:text-[#2A1F18]'}`}
+                >
+                  Website CMS
+                </button>
               </div>
 
-              {/* Search & Status Filters */}
-              <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+            {/* Search & Status Filters */}
+              {activeTab !== 'cms' && <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
                 
                 {/* Search Bar */}
                 <div className="relative">
@@ -523,11 +570,72 @@ export default function AdminDashboard() {
                   <span className="material-symbols-outlined text-lg absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#776D64]">expand_more</span>
                 </div>
 
-              </div>
+              </div>}
 
             </div>
 
-            {/* Interactive Data Table */}
+            {activeTab === 'cms' ? (
+              <form onSubmit={handleCmsSave} className="p-8 md:p-10">
+                <div className="max-w-3xl">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#C7954D] font-bold">Content Settings</span>
+                  <h2 className="font-display text-3xl text-[#2A1F18] mt-2">Kamakhya Yatra CMS</h2>
+                  <p className="text-sm text-[#776D64] mt-3 leading-6">Edit the public Kamakhya page without changing code. Image fields accept public image URLs from Firebase Storage or another image host.</p>
+                </div>
+
+                {cmsLoading ? (
+                  <p className="mt-8 text-[#776D64]">Loading settings…</p>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+                      {[
+                        ['heroTitle', 'Hero title'],
+                        ['overviewTitle', 'Overview title'],
+                        ['duration', 'Duration'],
+                        ['arrivalPlace', 'Arrival place'],
+                        ['region', 'Yatra region'],
+                        ['yatraDate', 'Yatra date']
+                      ].map(([name, label]) => (
+                        <label key={name} className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#776D64]">
+                          {label}
+                          <input name={name} value={cmsForm[name] || ''} onChange={handleCmsChange} className="mt-2 w-full h-12 rounded-[10px] border border-black/10 bg-white px-4 text-sm normal-case tracking-normal font-normal outline-none focus:border-[#C7954D]" />
+                        </label>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+                      {[
+                        ['coverImage', 'Desktop cover image URL'],
+                        ['mobileCoverImage', 'Mobile cover image URL'],
+                        ['breadcrumbImage', 'Breadcrumb image URL']
+                      ].map(([name, label]) => (
+                        <label key={name} className="text-[11px] uppercase tracking-[0.14em] font-bold text-[#776D64]">
+                          {label}
+                          <input name={name} value={cmsForm[name] || ''} onChange={handleCmsChange} className="mt-2 w-full h-12 rounded-[10px] border border-black/10 bg-white px-4 text-sm normal-case tracking-normal font-normal outline-none focus:border-[#C7954D]" />
+                        </label>
+                      ))}
+                    </div>
+
+                    {[
+                      ['heroDescription', 'Hero description'],
+                      ['overviewDescription', 'Overview description'],
+                      ['route', 'Route (comma-separated)']
+                    ].map(([name, label]) => (
+                      <label key={name} className="block mt-5 text-[11px] uppercase tracking-[0.14em] font-bold text-[#776D64]">
+                        {label}
+                        <textarea name={name} value={cmsForm[name] || ''} onChange={handleCmsChange} rows={name === 'route' ? 3 : 4} className="mt-2 w-full rounded-[10px] border border-black/10 bg-white px-4 py-3 text-sm normal-case tracking-normal font-normal outline-none focus:border-[#C7954D]" />
+                      </label>
+                    ))}
+
+                    <div className="flex items-center gap-4 mt-8">
+                      <button type="submit" disabled={cmsSaving} className="h-12 px-6 rounded-[10px] bg-[#5F6A46] hover:bg-[#4a5337] disabled:opacity-60 text-white text-[11px] uppercase font-bold tracking-widest transition-colors">
+                        {cmsSaving ? 'Saving…' : 'Save CMS Settings'}
+                      </button>
+                      {cmsMessage && <p className="text-sm text-[#5F6A46]">{cmsMessage}</p>}
+                    </div>
+                  </>
+                )}
+              </form>
+            ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -798,6 +906,7 @@ export default function AdminDashboard() {
                 </tbody>
               </table>
             </div>
+            )}
 
           </div>
 

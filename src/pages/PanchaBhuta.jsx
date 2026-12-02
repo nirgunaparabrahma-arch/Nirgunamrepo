@@ -24,7 +24,8 @@ export default function PanchaBhuta({
   showOverviewExtras = true,
   highlightFourthLabel = 'Girivalam',
   registrationDestination = 'Pancha Bhuta',
-  registrationLabel = 'Pancha Bhuta Yatra'
+  registrationLabel = 'Pancha Bhuta Yatra',
+  registrationDate = destinationDates.Panchabhutam
 }) {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -59,7 +60,7 @@ export default function PanchaBhuta({
     destination: registrationDestination,
     senior: "No",
     city: "",
-    dates: destinationDates.Panchabhutam,
+    dates: registrationDate,
     requirements: ""
   });
 
@@ -71,6 +72,10 @@ export default function PanchaBhuta({
       [name]: value
     }));
   };
+
+  useEffect(() => {
+    setFormData((current) => ({ ...current, dates: registrationDate }));
+  }, [registrationDate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -115,7 +120,7 @@ export default function PanchaBhuta({
         destination: registrationDestination,
         senior: "No",
         city: "",
-        dates: destinationDates.Panchabhutam,
+        dates: registrationDate,
         requirements: ""
       });
 
@@ -352,24 +357,44 @@ export default function PanchaBhuta({
             </p>
           </div>
 
-          {/* Combined Trip Details */}
-          <div className="bg-[#FBF8F4] rounded-[20px] border border-[#5F554C]/40 px-6 py-8 md:px-10 mb-8">
-            <div className={`grid grid-cols-1 sm:grid-cols-2 ${displayedTripDetails.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-7 lg:gap-5`}>
-            {displayedTripDetails.map((detail) => (
-              <div key={detail.label} className="text-center">
-                {detail.icon && (
-                  <span className="material-symbols-outlined text-[#C89A58] text-[38px]">
-                    {detail.icon}
-                  </span>
-                )}
-                <span className="text-[10px] uppercase tracking-[0.18em] text-[#9A6F3E] font-bold">
-                  {detail.label}
-                </span>
-                <p className="font-display text-xl md:text-2xl mt-3">{detail.value}</p>
-              </div>
-            ))}
+          {overviewCards ? (
+            <div className={`grid grid-cols-1 sm:grid-cols-2 ${displayedTripDetails.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-6 mb-8`}>
+              {displayedTripDetails.map((detail) => (
+                <div key={detail.label} className="bg-[#FBF8F4] border border-black/5 rounded-[20px] p-8 text-center">
+                  {detail.icon && (
+                    <span className="material-symbols-outlined text-[#C89A58] text-[38px]">
+                      {detail.label === "Yatra Region" ? "location_on" : detail.icon}
+                    </span>
+                  )}
+                  <h3 className="font-display text-[23px] mt-5">
+                    {detail.value}
+                  </h3>
+                  <p className="text-[#776D64] text-[14px] mt-3">
+                    {detail.label}
+                  </p>
+                </div>
+              ))}
             </div>
-          </div>
+          ) : (
+            /* Combined Trip Details */
+            <div className="bg-[#FBF8F4] rounded-[20px] border border-[#5F554C]/40 px-6 py-8 md:px-10 mb-8">
+              <div className={`grid grid-cols-1 sm:grid-cols-2 ${displayedTripDetails.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-7 lg:gap-5`}>
+                {displayedTripDetails.map((detail) => (
+                  <div key={detail.label} className="text-center">
+                    {detail.icon && (
+                      <span className="material-symbols-outlined text-[#C89A58] text-[38px]">
+                        {detail.icon}
+                      </span>
+                    )}
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#9A6F3E] font-bold">
+                      {detail.label}
+                    </span>
+                    <p className="font-display text-xl md:text-2xl mt-3">{detail.value}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {overviewRoute && (
             <div className="mt-10 overflow-hidden rounded-[20px] border border-black/5 bg-[#FBF8F4] px-5 py-8 text-center md:px-8 md:py-12">
