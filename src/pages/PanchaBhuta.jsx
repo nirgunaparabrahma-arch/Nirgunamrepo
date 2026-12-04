@@ -25,7 +25,8 @@ export default function PanchaBhuta({
   highlightFourthLabel = 'Girivalam',
   registrationDestination = 'Pancha Bhuta',
   registrationLabel = 'Pancha Bhuta Yatra',
-  registrationDate = destinationDates.Panchabhutam
+  registrationDate = destinationDates.Panchabhutam,
+  customItinerary = null
 }) {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -143,7 +144,7 @@ export default function PanchaBhuta({
 
   const tripDetails = [
     { label: "Duration", value: "4 Days" },
-    { label: "Arrival Place", value: "Bengaluru" },
+    { label: "Arrival Place", value: "Guwahati" },
     { label: "Service Area", value: "Telangana & Andhra Pradesh" },
     { label: "Transport", value: "Private AC Bus" },
   ];
@@ -155,7 +156,7 @@ export default function PanchaBhuta({
     { region: "Andhra Pradesh", price: "₹15,000" },
   ];
 
-  const itinerary = [
+  const defaultItinerary = [
     {
       day: "DAY 1",
       title: "Tiruvannamalai",
@@ -195,6 +196,7 @@ export default function PanchaBhuta({
       ],
     },
   ];
+  const itinerary = customItinerary || defaultItinerary;
 
   const clothing = [
     "Western wear such as jeans, shorts, sleeveless tops and tight leggings is strictly forbidden in most Pancha Bhuta temples.",

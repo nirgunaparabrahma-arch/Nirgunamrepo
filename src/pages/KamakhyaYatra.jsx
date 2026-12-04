@@ -37,6 +37,29 @@ export default function KamakhyaYatra() {
       highlightFourthLabel="Spiritual Activities"
       registrationDestination="Kamakhya"
       registrationLabel="Kamakhya Yatra"
+      customItinerary={[
+        {
+          day: 'DAY 1',
+          title: 'Kamakhya Darshan',
+          items: [
+            'Kamakhya Darshan',
+            'Dasha Mahavidya Temples',
+            'Gupta Kamakhya Temple',
+          ],
+        },
+        {
+          day: 'DAY 2',
+          title: 'Guwahati Sight Seeing',
+          items: [
+            'Umananda Bhairava',
+            'Navagraha',
+            'Ugra Tara',
+            'BhimaShankar',
+            'TTD Balaji',
+            'Vasista and other sacred places',
+          ],
+        },
+      ]}
     />
   );
 }
