@@ -273,7 +273,7 @@ export default function AdminDashboard() {
         {/* Custom Branded Admin Header */}
         <header className="w-full bg-[#241812] text-[#E8E2D9] px-[5%] lg:px-[8%] py-6 flex justify-between items-center border-b border-white/10 shadow-md">
           <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-3xl text-[#C7954D]">filter_vintage</span>
+            <img src="/navlogo.webp" alt="Nirgunam Logo" className="h-10 w-auto object-contain" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-semibold text-xl lg:text-2xl tracking-[0.1em] text-white">NIRGUNAM</span>
               <span className="text-[9px] uppercase tracking-[0.3em] text-[#C7954D]">Admin Console</span>
@@ -304,7 +304,7 @@ export default function AdminDashboard() {
         {/* Custom Branded Admin Header */}
         <header className="w-full bg-[#241812] text-[#E8E2D9] px-[5%] lg:px-[8%] py-6 flex justify-between items-center border-b border-white/10 shadow-md">
           <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-3xl text-[#C7954D]">filter_vintage</span>
+            <img src="/navlogo.webp" alt="Nirgunam Logo" className="h-10 w-auto object-contain" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-semibold text-xl lg:text-2xl tracking-[0.1em] text-white">NIRGUNAM</span>
               <span className="text-[9px] uppercase tracking-[0.3em] text-[#C7954D]">Admin Console</span>
@@ -397,7 +397,7 @@ export default function AdminDashboard() {
       {/* Custom Branded Admin Header */}
       <header className="w-full bg-[#241812] text-[#E8E2D9] px-[5%] lg:px-[8%] py-6 flex justify-between items-center border-b border-white/10 shadow-md">
         <div className="flex items-center gap-3">
-          <span className="material-symbols-outlined text-3xl text-[#C7954D]">filter_vintage</span>
+          <img src="/navlogo.webp" alt="Nirgunam Logo" className="h-10 w-auto object-contain" />
           <div className="flex flex-col leading-none">
             <span className="font-display font-semibold text-xl lg:text-2xl tracking-[0.1em] text-white">NIRGUNAM</span>
             <span className="text-[9px] uppercase tracking-[0.3em] text-[#C7954D]">Admin Console</span>
