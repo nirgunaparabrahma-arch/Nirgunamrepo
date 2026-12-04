@@ -149,7 +149,7 @@ export default function PanchaBhuta({
 
   const tripDetails = [
     { label: "Duration", value: "4 Days" },
-    { label: "Arrival Place", value: "Guwahati" },
+    { label: "Arrival Place", value: "Bangalore" },
     { label: "Service Area", value: "Telangana & Andhra Pradesh" },
     { label: "Transport", value: "Private AC Bus" },
   ];
