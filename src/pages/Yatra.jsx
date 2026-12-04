@@ -121,7 +121,7 @@ export default function Yatra() {
   const destinations = [
     { name: 'Sampurna Kashi', desc: 'Complete pilgrimage across the sacred city of Varanasi — the oldest living city and the divine abode of Lord Shiva.', image: '/kasi.png' },
     { name: 'Dho Dham', desc: 'A focused two-shrine yatra to two of the most sacred Dhams — combining spiritual depth with comfortable access.', image: '/dhodam.png' },
-    { name: 'Kamakhya', desc: 'One of the most powerful Shakti Peethas — the temple of Goddess Kamakhya atop Nilachal Hill in Assam.', image: '/kamakya.png' },
+    { name: 'Kamakhya', desc: 'One of the most powerful Shakti Peethas — the temple of Goddess Kamakhya atop Nilachal Hill in Assam.', image: '/kamakhya-yatra.png' },
     { name: 'Panchabhutam', desc: 'The five Shiva temples representing the five elements of nature — unique to Tamil Nadu.', image: '/panchbhooth.png' },
     { name: 'Rameshwaram', desc: 'The southernmost Jyotirlinga — where Lord Rama worshipped Shiva before crossing to Lanka. A place of immense sanctity.', image: '/rameswaram.png' },
     { name: 'Char Dham', desc: 'The four most sacred Hindu pilgrimage sites — Badrinath, Kedarnath, Gangotri and Yamunotri in the Himalayas.', image: '/chardam.png' },
