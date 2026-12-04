@@ -1,6 +1,6 @@
 export const kamakhyaCmsDefaults = {
   coverImage: '/kamakhya-cover.png',
-  mobileCoverImage: '/kamakhya-mobile.png',
+  mobileCoverImage: '/mkam.png',
   breadcrumbImage: '/kamakhya-cover.png',
   heroTitle: 'Kamakhya',
   heroDescription: 'A sacred journey to one of India’s most powerful Shakti Peethas, guided through devotion, ancient wisdom and inner reflection.',
