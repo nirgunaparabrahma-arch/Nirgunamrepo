@@ -40,11 +40,11 @@ export default function KamakhyaYatra() {
       mobileHeroTextPosition
       clothingTempleLabel="sacred temples"
       customInclusions={[
-        'Airport pick-up and drop',
-        'AC Luxury Vehicle for sightseeing',
-        '3* Accomodation on dual sharing basis',
-        'Care taker and Guide',
         'VVIP Darshan',
+        '3* Accomodation on dual sharing basis',
+        'AC Luxury Vehicle for sightseeing',
+        'Care taker and Guide',
+        'Airport pick-up and drop',
       ]}
       customExclusions={[
         'Flight/Train',
