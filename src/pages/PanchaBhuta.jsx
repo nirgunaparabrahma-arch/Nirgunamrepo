@@ -30,7 +30,8 @@ export default function PanchaBhuta({
   clothingTempleLabel = 'Pancha Bhuta temples',
   customInclusions = null,
   customExclusions = null,
-  mobileHeroTextPosition = false
+  mobileHeroTextPosition = false,
+  finalCtaText = 'Join the Pancha Bhuta Yatra and Experience the Sacred Temples, Traditions and Spiritual Heritage of South India.'
 }) {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -763,8 +764,7 @@ export default function PanchaBhuta({
         </h2>
 
         <p className="mt-5 max-w-xl mx-auto text-[#776D64] leading-7">
-          Join the Pancha Bhuta Yatra and Experience the Sacred Temples,
-          Traditions and Spiritual Heritage of South India.
+          {finalCtaText}
         </p>
 
         <button
