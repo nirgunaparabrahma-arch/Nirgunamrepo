@@ -26,7 +26,10 @@ export default function PanchaBhuta({
   registrationDestination = 'Pancha Bhuta',
   registrationLabel = 'Pancha Bhuta Yatra',
   registrationDate = destinationDates.Panchabhutam,
-  customItinerary = null
+  customItinerary = null,
+  clothingTempleLabel = 'Pancha Bhuta temples',
+  customInclusions = null,
+  customExclusions = null
 }) {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -199,7 +202,7 @@ export default function PanchaBhuta({
   const itinerary = customItinerary || defaultItinerary;
 
   const clothing = [
-    "Western wear such as jeans, shorts, sleeveless tops and tight leggings is strictly forbidden in most Pancha Bhuta temples.",
+    `Western wear such as jeans, shorts, sleeveless tops and tight leggings is strictly forbidden in most ${clothingTempleLabel}.`,
     "Comfortable traditional clothing is preferred for all temple visits.",
     "Comfortable walking shoes with good grip.",
     "Slippers or sandals for use at hotels and temple premises.",
@@ -242,15 +245,16 @@ export default function PanchaBhuta({
     },
   ];
 
-  const inclusions = [
+  const defaultInclusions = [
     "Bengaluru-to-Bengaluru transportation by private AC bus.",
     "Sleeper AC bus from Hyderabad to Bengaluru and return.",
     "Andhra Pradesh-to-Andhra Pradesh transportation by private AC bus.",
     "Best available accommodation on a sharing basis during the Yatra.",
     "Caretaker support and guidance throughout the Yatra.",
   ];
+  const inclusions = customInclusions || defaultInclusions;
 
-  const exclusions = [
+  const defaultExclusions = [
     "VIP Darshan and special Seva or Abhishekam tickets across all temples.",
     "Food, snacks, water bottles and other refreshments.",
     "Medical care or emergency evacuation if required.",
@@ -258,6 +262,7 @@ export default function PanchaBhuta({
     "Expenses for an early return from the Yatra due to personal reasons.",
     "Expenses caused by unavoidable circumstances such as roadblocks, bad weather or natural calamities.",
   ];
+  const exclusions = customExclusions || defaultExclusions;
 
   const cancellationPolicy = [
     "Cancellation 40–26 days before departure: full payment refund excluding the non-refundable deposit.",

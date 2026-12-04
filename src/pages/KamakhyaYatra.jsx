@@ -37,6 +37,20 @@ export default function KamakhyaYatra() {
       highlightFourthLabel="Spiritual Activities"
       registrationDestination="Kamakhya"
       registrationLabel="Kamakhya Yatra"
+      clothingTempleLabel="sacred temples"
+      customInclusions={[
+        'Airport pick-up and drop',
+        'AC Luxury Vehicle for sightseeing',
+        '3* Accomodation on dual sharing basis',
+        'Care taker and Guide',
+        'VVIP Darshan',
+      ]}
+      customExclusions={[
+        'Flight/Train',
+        'Medical care or emergency evacuation if required.',
+        'Additional hotel accommodations',
+        'Expenses for extra days stay',
+      ]}
       customItinerary={[
         {
           day: 'DAY 1',
