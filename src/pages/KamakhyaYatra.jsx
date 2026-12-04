@@ -49,6 +49,7 @@ export default function KamakhyaYatra() {
         'Flight/Train',
         'Medical care or emergency evacuation if required.',
         'Additional hotel accommodations',
+        'Expenses for an early return from the Yatra due to personal reasons.',
         'Expenses for extra days stay',
       ]}
       customItinerary={[
