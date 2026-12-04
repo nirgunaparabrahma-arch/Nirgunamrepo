@@ -37,6 +37,7 @@ export default function KamakhyaYatra() {
       highlightFourthLabel="Spiritual Activities"
       registrationDestination="Kamakhya"
       registrationLabel="Kamakhya Yatra"
+      mobileHeroTextPosition
       clothingTempleLabel="sacred temples"
       customInclusions={[
         'Airport pick-up and drop',

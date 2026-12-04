@@ -29,7 +29,8 @@ export default function PanchaBhuta({
   customItinerary = null,
   clothingTempleLabel = 'Pancha Bhuta temples',
   customInclusions = null,
-  customExclusions = null
+  customExclusions = null,
+  mobileHeroTextPosition = false
 }) {
   const [showModal, setShowModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -318,8 +319,8 @@ export default function PanchaBhuta({
   />
 
   {/* Hero Content */}
-  <div className="relative z-10 min-h-screen flex items-center justify-center px-6">
-    <div className="text-center text-white max-w-4xl flex flex-col items-center">
+  <div className={`relative z-10 min-h-screen flex ${mobileHeroTextPosition ? 'w-full items-end justify-start px-[5%] pb-40 md:items-center md:justify-center md:px-6 md:pb-0' : 'items-center justify-center px-6'}`}>
+    <div className={`text-white max-w-4xl flex flex-col ${mobileHeroTextPosition ? 'items-start text-left md:items-center md:text-center' : 'items-center text-center'}`}>
 
       <span className="text-[12px] uppercase tracking-[0.3em] text-[#E8C58B] font-semibold">
         Sacred Yatra
@@ -329,7 +330,7 @@ export default function PanchaBhuta({
         {heroTitle}
       </h1>
 
-      <p className="mt-5 max-w-2xl mx-auto text-white/80 text-base md:text-lg leading-8">
+      <p className={`mt-5 max-w-2xl ${mobileHeroTextPosition ? 'md:mx-auto' : 'mx-auto'} text-white/80 text-base md:text-lg leading-8`}>
         {heroDescription}
       </p>
 
