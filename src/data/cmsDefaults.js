@@ -5,7 +5,7 @@ export const kamakhyaCmsDefaults = {
   heroTitle: 'Kamakhya',
   heroDescription: 'A sacred journey to one of India’s most powerful Shakti Peethas, guided through devotion, ancient wisdom and inner reflection.',
   overviewTitle: 'The Most Powerful Shakthi Peeth',
-  overviewDescription: 'A sacred journey to the Kamakhya Shakti Peetha—where the Divine Feminine is worshipped as the eternal source of creation, transformation and spiritual power.',
+  overviewDescription: 'A sacred journey to the Kamakhya Shakti Peeth—where the Divine Feminine is worshipped as the eternal source of creation, transformation and spiritual power.',
   duration: '2 Days/1 Night',
   arrivalPlace: 'Guwahati',
   region: 'Assam',

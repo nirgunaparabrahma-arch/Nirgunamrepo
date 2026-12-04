@@ -42,7 +42,7 @@ export default function KamakhyaYatra() {
       finalCtaText="Join the Kamakhya Yatra and Visit the Sacred Temple of Maa Kamakhya, Experience Her Divine Blessings and Explore the Rich Spiritual Traditions of Assam."
       customInclusions={[
         'VVIP Darshan',
-        '3* Accomodation on dual sharing basis',
+        '3⭐ Accomodation on dual sharing basis',
         'AC Luxury Vehicle for sightseeing',
         'Care taker and Guide',
         'Airport pick-up and drop',
